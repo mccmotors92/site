@@ -108,6 +108,8 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
         cible = f"{SITE}/#{pref}-{v['id']}"
         photos = [p.split("?")[0] for p in (v.get("photos") or [])]
         notes = ""
+        if v.get("special") and not vendu and datetime.date.today().isoformat() <= v["special"]:
+            notes += '<p class="note">Prix spécial déstockage jusqu\'au 31 décembre.</p>'
         if pn:
             notes += '<p class="note">Prix toutes taxes comprises, hors frais d\'immatriculation.</p>'
         if v.get("prix_note") and not vendu:
