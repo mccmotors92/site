@@ -7525,6 +7525,7 @@ nav a.tel-nav{font-size:11.5px}
   "srv.garantie": "Garantie possible, en option.",
   "srv.livr": "Livraison à tarif préférentiel.",
   "srv.log": "Logistique dans le monde entier, en porte-à-porte.",
+  "srv.dist": "Vente à distance : vidéos et visite en visio, solde réglé à la livraison (acompte non remboursable, transport payé d'avance).",
   "l.siege": "Siège",
   "atelier.txt": "Yvelines. L'adresse de l'atelier et des autos est communiquée après un premier échange : nous y travaillons portes fermées et recevons nos clients sur rendez-vous, aux disponibilités communes des deux associés, pour les accueillir dans de bonnes conditions.",
   "lex.titre": "Lexique",
@@ -7765,6 +7766,7 @@ nav a.tel-nav{font-size:11.5px}
   "srv.garantie": "Warranty available as an option.",
   "srv.livr": "Delivery at a preferential rate.",
   "srv.log": "Worldwide door-to-door logistics.",
+  "srv.dist": "Remote sale: videos and video-call viewing, balance paid on delivery (non-refundable deposit, transport paid in advance).",
   "l.siege": "Registered office",
   "atelier.txt": "Yvelines, west of Paris. The address of the workshop and the cars is given after a first conversation: we work behind closed doors and welcome clients by appointment, when both partners are available, so that we can receive you properly.",
   "lex.titre": "Glossary",
@@ -8005,6 +8007,7 @@ nav a.tel-nav{font-size:11.5px}
   "srv.garantie": "Garantie optional möglich.",
   "srv.livr": "Lieferung zu Vorzugskonditionen.",
   "srv.log": "Weltweite Logistik, von Tür zu Tür.",
+  "srv.dist": "Fernkauf: Videos und Besichtigung per Videoanruf, Restzahlung bei Lieferung (nicht erstattungsfähige Anzahlung, Transport im Voraus bezahlt).",
   "l.siege": "Firmensitz",
   "atelier.txt": "Yvelines, westlich von Paris. Die Adresse der Werkstatt und der Fahrzeuge teilen wir nach einem ersten Gespräch mit: Wir arbeiten hinter verschlossenen Türen und empfangen unsere Kunden nach Vereinbarung, wenn beide Gesellschafter verfügbar sind, um Sie angemessen zu empfangen.",
   "lex.titre": "Glossar",
@@ -8245,6 +8248,7 @@ nav a.tel-nav{font-size:11.5px}
   "srv.garantie": "Garantia possível, como opção.",
   "srv.livr": "Entrega a preço preferencial.",
   "srv.log": "Logística em todo o mundo, porta a porta.",
+  "srv.dist": "Venda à distância: vídeos e visita por videochamada, saldo pago na entrega (sinal não reembolsável, transporte pago antecipadamente).",
   "l.siege": "Sede",
   "atelier.txt": "Yvelines, a oeste de Paris. A morada da oficina e dos automóveis é comunicada após uma primeira conversa: trabalhamos de portas fechadas e recebemos os clientes por marcação, quando ambos os sócios estão disponíveis, para os receber nas melhores condições.",
   "lex.titre": "Glossário",
@@ -8485,6 +8489,7 @@ nav a.tel-nav{font-size:11.5px}
   "srv.garantie": "Garantie mogelijk, als optie.",
   "srv.livr": "Levering tegen voordeeltarief.",
   "srv.log": "Wereldwijde logistiek, van deur tot deur.",
+  "srv.dist": "Verkoop op afstand: video's en bezichtiging via videogesprek, restbedrag bij levering (niet-restitueerbare aanbetaling, transport vooraf betaald).",
   "l.siege": "Maatschappelijke zetel",
   "atelier.txt": "Yvelines, ten westen van Parijs. Het adres van de werkplaats en van de auto's wordt na een eerste gesprek meegedeeld: wij werken achter gesloten deuren en ontvangen klanten op afspraak, wanneer beide vennoten beschikbaar zijn, om u goed te kunnen ontvangen.",
   "lex.titre": "Woordenlijst",
@@ -8923,7 +8928,7 @@ nav a.tel-nav{font-size:11.5px}
         '<table>'+rows+'</table>'+
         '<a class="bouton r" href="#contact" id="demande">'+(v.statut==='vendu'?t('b.rech'):t('b.info'))+'</a>'+
         (C.telephone&&v.statut!=='vendu'?'<a class="tel-fiche" href="tel:+33'+C.telephone.replace(/\s/g,'').replace(/^0/,'')+'">'+t('ou.appel')+' <b>'+esc(telAff())+'</b></a>':'')+'<button class="partager" id="partager">'+t('partager')+'</button>'+
-        (v.statut!=='vendu'?'<div class="services"><div class="label">'+t('srv.titre')+'</div><ul>'+(f.type==='projet'?['srv.pont','srv.livr','srv.log']:['srv.essai','srv.garantie','srv.livr','srv.log']).map(function(k){return '<li>'+t(k)+'</li>';}).join('')+'</ul></div>':'')+
+        (v.statut!=='vendu'?'<div class="services"><div class="label">'+t('srv.titre')+'</div><ul>'+(f.type==='projet'?['srv.pont','srv.livr','srv.log','srv.dist']:['srv.essai','srv.garantie','srv.livr','srv.log','srv.dist']).map(function(k){return '<li>'+t(k)+'</li>';}).join('')+'</ul></div>':'')+
         '<p class="note">'+t('n.visite')+'</p></aside></div>';
     var gi=document.getElementById('grandeImg'), ag=document.getElementById('agrandir');
     if(ph.length){ gi.onclick=function(){ouvrirLb(ph,idx);}; if(ag) ag.onclick=function(e){e.stopPropagation();ouvrirLb(ph,idx);}; glisser(document.querySelector('.principale'),function(d){ if(ph.length<2) return; idx=(idx+d+ph.length)%ph.length; afficherPhoto(); }); }

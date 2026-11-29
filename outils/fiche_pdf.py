@@ -51,7 +51,8 @@ services = ["Achat et vente de voitures classiques, anglaises en particulier : d
  "Recherche sur mesure de l'auto que vous cherchez.",
  "Sourcing de pièces, en France, en Europe et au-delà, réservé à nos clients.",
  "Démarches d'immatriculation des véhicules de collection.",
- "Livraison à tarif préférentiel, logistique dans le monde entier en porte-à-porte."]
+ "Livraison à tarif préférentiel, logistique dans le monde entier en porte-à-porte.",
+ "Vente à distance : vidéos et visite en visio, solde réglé à la livraison (acompte non remboursable, transport payé d'avance)."]
 pied = f"MCC Motors · {c['telephone']} · {c['email']} · mccmotors.fr"
 H = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{E_(nom)} — MCC Motors</title><style>{ff}
 @page{{size:A4;margin:16mm 15mm 18mm;@bottom-left{{content:"{pied}";font:300 7.5pt IN;color:#6b6656}}@bottom-right{{content:counter(page) " / " counter(pages);font:300 7.5pt IN;color:#6b6656}}}}
@@ -87,7 +88,7 @@ figure{{margin:0;break-inside:avoid}} figure img{{width:100%;height:66mm;object-
 <ul>{''.join(f'<li>{x}</li>' for x in services)}</ul>
 <h2 style="margin-top:8mm">Nous contacter</h2><table>
 <tr><td>Téléphone</td><td>{c['telephone']}</td></tr><tr><td>Portable, SMS et WhatsApp</td><td>{mob}</td></tr><tr><td>E-mail</td><td>{c['email']}</td></tr><tr><td>Site</td><td>mccmotors.fr — page de l'auto : {page}</td></tr></table>
-<p class="fin">MCC Motors — voitures classiques, restauration et recherche sur mesure. Auto vendue en l'état. Présentation sur pont sur rendez-vous. Livraison à tarif préférentiel, logistique dans le monde entier en porte-à-porte.{f' Vidéos de l’auto sur sa page du site ({nv}).' if nv else ''}</p>
+<p class="fin">MCC Motors — voitures classiques, restauration et recherche sur mesure. Auto vendue en l'état. Présentation sur pont sur rendez-vous. Livraison à tarif préférentiel, logistique dans le monde entier en porte-à-porte. Vente à distance : vidéos et visite en visio, solde réglé à la livraison (acompte non remboursable, transport payé d'avance).{f' Vidéos de l’auto sur sa page du site ({nv}).' if nv else ''}</p>
 <p class="fin">Réf. MCC-{ident}</p></div>
 </body></html>"""
 hp = os.path.join(tmp, 'f.html'); open(hp, 'w', encoding='utf-8').write(H)
