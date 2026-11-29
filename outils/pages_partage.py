@@ -96,9 +96,11 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
             continue
         nom = " ".join(x for x in (v["marque"], v["modele"], v.get("annee", "")) if x)
         vendu = v["statut"] == "vendu"
+        reserve = v["statut"] == "reserve"
         prix = "Vendue" if vendu else (v.get("prix") or "Nous consulter")
+        if reserve: prix += " — Réservé"
         pn = None if vendu else prix_num(v.get("prix"))
-        titre = f"{nom} à vendre — {prix} | MCC Motors" if not vendu else f"{nom} — vendue | MCC Motors"
+        titre = (f"{nom} — réservée | MCC Motors" if reserve else f"{nom} à vendre — {prix} | MCC Motors") if not vendu else f"{nom} — vendue | MCC Motors"
         desc = v.get("accroche", "")
         if v.get("prix_note") and not vendu:
             desc += " " + v["prix_note"]
@@ -126,7 +128,7 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
         if v.get("annee"): ld["vehicleModelDate"] = v["annee"]
         if v.get("couleur"): ld["color"] = v["couleur"]
         if pn:
-            ld["offers"] = {"@type": "Offer", "price": pn, "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+            ld["offers"] = {"@type": "Offer", "price": pn, "priceCurrency": "EUR", "availability": "https://schema.org/" + ("LimitedAvailability" if reserve else "InStock"),
                             "itemCondition": "https://schema.org/UsedCondition", "url": url,
                             "seller": {"@type": "AutoDealer", "name": "MCC Motors", "telephone": "+33185500242", "url": SITE + "/"}}
         page = GABARIT.format(
@@ -135,7 +137,7 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
             accroche=e(v.get("accroche", "")), prix=e(prix), notes=notes,
             photo1=f'<img src="{SITE}/{photos[0] if photos else image}" alt="{alt}">',
             description="".join(f"<p>{e(p)}</p>" for p in v.get("description", [])),
-            carac=carac, travaux=(f"<h2>{ttrav}</h2><ul>{tv}</ul>" if tv else ""),
+            carac=carac, travaux=(f"<h2>{'Travaux réalisés' if v.get('travaux_faits') else ttrav}</h2><ul>{tv}</ul>" if tv else ""),
             photos=('<div class="photos">' + "".join(f'<img loading="lazy" src="{SITE}/{p}" alt="{alt}">' for p in photos[1:9]) + "</div>") if len(photos) > 1 else "",
             services="".join(f"<li>{x}</li>" for x in srv), tel=e(C.get("telephone", "")), mail=e(C.get("email", "")), siege=e(C.get("siege", "")))
         open(os.path.join(RACINE, "v", v["id"] + ".html"), "w", encoding="utf-8").write(page)
