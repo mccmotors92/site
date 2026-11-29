@@ -92,7 +92,7 @@ n = 0
 for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Travaux réalisés"),
                                  ("projets", "projet", "Autos à restaurer", "Travaux à prévoir")):
     for v in D[liste]:
-        if v.get("masque"):
+        if v.get("masque") or v.get("sans_fiche"):
             continue
         nom = " ".join(x for x in (v["marque"], v["modele"], v.get("annee", "")) if x)
         vendu = v["statut"] == "vendu"
