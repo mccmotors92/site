@@ -98,7 +98,7 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
         vendu = v["statut"] == "vendu"
         reserve = v["statut"] == "reserve"
         prix = "Vendue" if vendu else (v.get("prix") or "Nous consulter")
-        if reserve: prix += " — Réservé"
+        if reserve: prix += " — Réservée"
         pn = None if vendu else prix_num(v.get("prix"))
         titre = (f"{nom} — réservée | MCC Motors" if reserve else f"{nom} à vendre — {prix} | MCC Motors") if not vendu else f"{nom} — vendue | MCC Motors"
         desc = v.get("accroche", "")
