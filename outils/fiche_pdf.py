@@ -16,8 +16,8 @@ for k in ('vehicules', 'projets'):
 c = d['contact']
 E_ = html.escape
 tmp = tempfile.mkdtemp()
-def img(src, w=1300, q=68):
-    p = os.path.join(RACINE, src); o = os.path.join(tmp, os.path.basename(src))
+def img(src, w=1100, q=64):
+    src = src.split('?')[0]; p = os.path.join(RACINE, src); o = os.path.join(tmp, os.path.basename(src))
     i = Image.open(p).convert('RGB'); i.thumbnail((w, w)); i.save(o, quality=q, optimize=True)
     return 'file://' + o
 def font(fam, f, w, st):
@@ -45,6 +45,13 @@ titre_tr = 'Travaux à prévoir' if rub == 'projets' else 'Travaux réalisés'
 photos = ''.join(f"<div class='ph'><img src='{img(p)}'></div>" for p in e.get('photos', []))
 atel = ''.join(f"<figure><img src='{img(a['src'], 1100)}'><figcaption>{E_(a.get('legende',''))}</figcaption></figure>" for a in e.get('atelier', []))
 nv = len(e.get('videos', []))
+pr = e.get('pieces_rempl', [])
+pieces = ''
+if pr:
+    hp_ = any(x.get('prix') is not None for x in pr)
+    lignes = ''.join(f"<tr><td class='d'>{E_(x['designation'])}</td><td class='r'>{E_(str(x['ref']))}</td><td class='n'>{E_(str(x['qte']))}</td>" + (f"<td class='n'>{x['prix']:.2f} €</td>" if hp_ else '') + "</tr>" for x in pr)
+    pieces = ("<div class='np pr'><h2>Pièces remplacées</h2><table><tr><th>Désignation</th><th>Réf.</th><th class='n'>Qté</th>" + ("<th class='n'>Prix public TTC</th>" if hp_ else '') + "</tr>" + lignes + "</table>"
+              + (f"<p class='fin'><b>{E_(e['pieces_rempl_bilan'])}</b></p>" if e.get('pieces_rempl_bilan') else '') + "</div>")
 services = ["Achat et vente de voitures classiques, anglaises en particulier : des voitures qui roulent, contrôlées et documentées.",
  "Autos à restaurer : des bases saines, en l'état ou restaurées selon votre cahier des charges, sous notre supervision.",
  "Supervision de restauration : un interlocuteur unique, un réseau d'ateliers partenaires en France et en Europe, un suivi photographié à chaque étape.",
@@ -73,6 +80,7 @@ ul{{margin:0;padding-left:5mm}} li{{margin:.8mm 0}} p{{margin:0 0 2.6mm}}
 .grille{{display:grid;grid-template-columns:1fr 1fr;gap:4mm}} .ph img{{width:100%;height:62mm;object-fit:cover;display:block}}
 figure{{margin:0;break-inside:avoid}} figure img{{width:100%;height:66mm;object-fit:cover;display:block}} figcaption{{font-size:8pt;color:#555;margin-top:1.5mm}}
 .fin{{font-size:8.4pt;color:#555;margin-top:5mm}}
+.pr table{{font-size:8.2pt}} .pr th{{font:500 6.8pt IN;letter-spacing:.18em;text-transform:uppercase;color:#6b6656;text-align:left;padding:0 0 1.5mm}} .pr td{{padding:1mm 2mm 1mm 0}} .pr td.d{{width:auto;font-size:8.2pt;letter-spacing:0;text-transform:none;color:#1d1d1b;padding-top:1mm}} .pr .r{{color:#6b6656;font-size:7.6pt}} .pr .n{{text-align:right;white-space:nowrap}}
 </style></head><body>
 <div class="tete"><div><div class="lab">{label}</div><div class="lab" style="color:#d8ccb0;margin-top:5mm">{E_(sous)}</div><h1>{E_(nom)}</h1><p class="acc">{E_(e.get('accroche',''))}</p></div><img src="file://{os.path.join(RACINE,'img/logo-mcc.png')}"></div>
 <img class="vig" src="{img(e['vignette'],1800,80)}">
@@ -81,7 +89,8 @@ figure{{margin:0;break-inside:avoid}} figure img{{width:100%;height:66mm;object-
 {"<p class='sp'>Prix spécial déstockage jusqu'au 31 décembre.</p>" if special else ""}
 <p class="pn">Prix toutes taxes comprises, hors frais d'immatriculation.</p><p class="pn">{E_(e.get('prix_note',''))}</p></div>
 <table>{car}</table></div>
-<div class="np"><h2>Présentation</h2>{desc}{('<h2 style="margin-top:6mm">'+titre_tr+'</h2>'+trav(e['travaux'])) if e.get('travaux') else ''}</div>
+<div class="np"><h2>Présentation</h2>{desc}{('<h2 style="margin-top:6mm">Travaux réalisés</h2>'+trav(e['travaux_realises'])) if e.get('travaux_realises') else ''}{('<h2 style="margin-top:6mm">'+titre_tr+'</h2>'+trav(e['travaux'])) if e.get('travaux') else ''}</div>
+{pieces}
 {('<div class="np"><h2>Photos</h2><div class="grille">'+photos+'</div></div>') if photos else ''}
 {('<div class="np"><h2>À l\'atelier</h2><div class="grille">'+atel+'</div></div>') if atel else ''}
 <div class="np"><h2>MCC Motors, nos services</h2><p>MCC Motors est un garage spécialisé en véhicules anciens, qui propose une palette complète de services automobiles pour les particuliers et professionnels. Tous nos véhicules sont en stock dans nos locaux, à jour administrativement et en notre pleine propriété.</p>
