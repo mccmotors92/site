@@ -137,7 +137,8 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
             accroche=e(v.get("accroche", "")), prix=e(prix), notes=notes,
             photo1=f'<img src="{SITE}/{photos[0] if photos else image}" alt="{alt}">',
             description="".join(f"<p>{e(p)}</p>" for p in v.get("description", [])),
-            carac=carac, travaux=(f"<h2>{'Travaux réalisés' if v.get('travaux_faits') else ttrav}</h2><ul>{tv}</ul>" if tv else ""),
+            carac=carac, travaux=((f"<h2>Travaux réalisés</h2><ul>{travaux_html(v.get('travaux_realises'))}</ul>" if v.get('travaux_realises') else "") +
+                                 (f"<h2>{'Travaux réalisés' if v.get('travaux_faits') else ttrav}</h2><ul>{tv}</ul>" if tv else "")),
             photos=('<div class="photos">' + "".join(f'<img loading="lazy" src="{SITE}/{p}" alt="{alt}">' for p in photos[1:9]) + "</div>") if len(photos) > 1 else "",
             services="".join(f"<li>{x}</li>" for x in srv), tel=e(C.get("telephone", "")), mail=e(C.get("email", "")), siege=e(C.get("siege", "")))
         open(os.path.join(RACINE, "v", v["id"] + ".html"), "w", encoding="utf-8").write(page)
