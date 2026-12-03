@@ -89,6 +89,7 @@ def prix_num(p):
 
 urls = [SITE + "/"]
 n = 0
+fiches_idx = []
 for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Travaux réalisés"),
                                  ("projets", "projet", "Autos à restaurer", "Travaux à prévoir")):
     for v in D[liste]:
@@ -143,7 +144,19 @@ for liste, pref, rub, ttrav in (("vehicules", "vehicule", "Nos voitures", "Trava
             services="".join(f"<li>{x}</li>" for x in srv), tel=e(C.get("telephone", "")), mail=e(C.get("email", "")), siege=e(C.get("siege", "")))
         open(os.path.join(RACINE, "v", v["id"] + ".html"), "w", encoding="utf-8").write(page)
         urls.append(url)
+        fiches_idx.append((nom, url, prix))
         n += 1
+
+# Index du dossier v/ : évite une erreur 404 sur https://mccmotors.fr/v/
+idx = ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Toutes nos autos | MCC Motors</title>'
+       '<meta name="viewport" content="width=device-width,initial-scale=1">'
+       f'<link rel="canonical" href="{SITE}/v/"><meta name="description" content="Toutes les autos de collection en vente chez MCC Motors : Jaguar Type-E, Triumph TR, Austin-Healey, Aston Martin, Ferrari, Range Rover.">'
+       f'<script>if(!/{BOTS}/i.test(navigator.userAgent))location.replace("{SITE}/");</script>'
+       '<style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#222}a{color:#222}li{margin:6px 0}</style></head><body>'
+       f'<p><a href="{SITE}/">MCC Motors</a></p><h1>Toutes nos autos</h1><ul>'
+       + "".join(f'<li><a href="{u}">{e(nm)}</a> — {e(px)}</li>' for nm, u, px in fiches_idx) + '</ul></body></html>')
+open(os.path.join(RACINE, "v", "index.html"), "w", encoding="utf-8").write(idx)
+urls.insert(1, f"{SITE}/v/")
 
 jour = datetime.date.today().isoformat()
 plan = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
