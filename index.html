@@ -7586,7 +7586,8 @@ nav a.tel-nav{font-size:11.5px}
           "src": "img/tr4a-at-comp4.jpg",
           "legende": "Compression relevée à la remise en route, cylindre 4"
         }
-      ]
+      ],
+      "reserve_pour": "Kyliann"
     },
     {
       "id": "jaguar-type-e-38-ots-plancher-plat",
@@ -8344,6 +8345,7 @@ nav a.tel-nav{font-size:11.5px}
  "fr": {
   "e.vente": "Disponible",
   "e.reserve": "Réservée",
+  "e.reserve.pour": "Réservée pour ",
   "e.vendu": "Vendu",
   "e.projet": "Projet disponible",
   "voir": "Voir la fiche",
@@ -8585,6 +8587,7 @@ nav a.tel-nav{font-size:11.5px}
   "foot.b": "Cars · Projects · Restoration management",
   "e.vente": "Available",
   "e.reserve": "Reserved",
+  "e.reserve.pour": "Reserved for ",
   "e.vendu": "Sold",
   "e.projet": "Project available",
   "voir": "View details",
@@ -8826,6 +8829,7 @@ nav a.tel-nav{font-size:11.5px}
   "foot.b": "Fahrzeuge · Projekte · Restaurierungsbegleitung",
   "e.vente": "Verfügbar",
   "e.reserve": "Reserviert",
+  "e.reserve.pour": "Reserviert für ",
   "e.vendu": "Verkauft",
   "e.projet": "Projekt verfügbar",
   "voir": "Details ansehen",
@@ -9067,6 +9071,7 @@ nav a.tel-nav{font-size:11.5px}
   "foot.b": "Veículos · Projetos · Supervisão de restauro",
   "e.vente": "Disponível",
   "e.reserve": "Reservado",
+  "e.reserve.pour": "Reservado para ",
   "e.vendu": "Vendido",
   "e.projet": "Projeto disponível",
   "voir": "Ver ficha",
@@ -9308,6 +9313,7 @@ nav a.tel-nav{font-size:11.5px}
   "foot.b": "Auto's · Projecten · Begeleiding van restauraties",
   "e.vente": "Beschikbaar",
   "e.reserve": "Gereserveerd",
+  "e.reserve.pour": "Gereserveerd voor ",
   "e.vendu": "Verkocht",
   "e.projet": "Project beschikbaar",
   "voir": "Bekijk de auto",
@@ -9708,8 +9714,9 @@ nav a.tel-nav{font-size:11.5px}
   var SECTION={vehicules:{pref:'vehicule',grille:'grilleVehicules',retour:'ret.veh',travaux:'tr.veh'},projets:{pref:'projet',grille:'grilleProjets',retour:'ret.proj',travaux:'tr.proj'}};
   function prix(p){ return (!p||p==='Nous consulter')?t('consulter'):(p==='Sur demande'?t('surdemande'):p); }
   function special(v){ if(!v.special||v.statut==='vendu') return false; var d=new Date(); var j=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); return j<=v.special; }
-  function prixTxt(v){return v.statut==='vendu'?ETAT('vendu'):(v.statut==='reserve'?ETAT('reserve'):prix(v.prix));}
-  function prixFiche(v){return v.statut==='reserve'&&v.prix?prix(v.prix)+' — '+ETAT('reserve'):prixTxt(v);}
+  function etatReserve(v){return v.reserve_pour?t('e.reserve.pour')+v.reserve_pour:ETAT('reserve');}
+  function prixTxt(v){return v.statut==='vendu'?ETAT('vendu'):(v.statut==='reserve'?etatReserve(v):prix(v.prix));}
+  function prixFiche(v){return v.statut==='reserve'&&v.prix?prix(v.prix)+' — '+etatReserve(v):prixTxt(v);}
   function modele(v){return tr(v,'modele');}
 
   function carte(v,pref){
