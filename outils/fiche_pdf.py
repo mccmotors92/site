@@ -34,6 +34,8 @@ nom = f"{e['marque']} {e['modele']}"
 special = e.get('special') and datetime.date.today().isoformat() <= e['special']
 car = ''.join(f"<tr><td>{E_(k)}</td><td>{E_(v)}</td></tr>" for k, v in e.get('caracteristiques', {}).items())
 desc = ''.join(f"<p>{E_(p)}</p>" for p in e.get('description', []))
+# Bloc propre à la fiche PDF (pas affiché sur le site)
+desc += ''.join(f"<h4>{E_(b['titre'])}</h4><ul>" + ''.join(f"<li>{E_(x)}</li>" for x in b['points']) + '</ul>' for b in e.get('fiche_pdf', []))
 def trav(t):
     out = ''
     for x in t:
